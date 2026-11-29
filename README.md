@@ -1,4 +1,6 @@
-# WinIsland 社区版
+# IslandXd
+
+项目和仓库现名为 IslandXd；历史发行沿用发布时的原名，旧版本的标签和下载入口保持不变。
 
 **让音乐、消息、插件和文件中转聚合到 Windows 桌面的灵动岛中。**
 
@@ -20,6 +22,10 @@ WinIsland 是一个面向 Windows 的桌面交互项目：在屏幕边缘呈现�
 - [文件来源、缺失项与整理规则](docs/ARCHIVE.md) · [整理与发布报告](docs/整理与发布报告.md) · [1.3.4 更新报告](docs/整理与发布报告-1.3.4更新.md)
 - [上传 GitHub 与发布成品](docs/GITHUB_PUBLISH.md) · [哪些文件要上传](docs/UPLOAD_CHECKLIST.md)
 - [许可证](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md) · [联系方式](#联系方式)
+- [旧版发行下载索引](docs/RELEASE_INDEX.md)
+- [主线源码状态](docs/mainline/SOURCE_STATUS.md)
+- [主线使用指南](docs/mainline/GUIDE.md)
+- [主线许可说明](docs/mainline/LICENSING.md)
 
 ## 项目是做什么的
 
