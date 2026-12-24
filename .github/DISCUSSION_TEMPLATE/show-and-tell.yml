@@ -1,0 +1,32 @@
+title: "[展示 / Showcase] "
+labels:
+  - "community"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ###  桌面秀与作品分享 / Show and Tell
+        - 欢迎晒出您的 IslandXd 桌面布局、主题配色、原创插件（`.wimod`）、二次开发成果（基于 1.0–3.x MITNC 开源代码）或评测视频！
+        - Show off your IslandXd desktop setup, custom themes, plugins, 1.0–3.x MITNC community forks, or demo videos!
+        -  请注意遵守 **MITNC 许可协议**（**明确禁止 Claude 官方用于 AI 训练，其他所有普通用户均可免费使用**），且请勿传播任何未经授权的 4.x 逆向产物。
+
+  - type: dropdown
+    id: showcase_type
+    attributes:
+      label: "分享类型 / Showcase Type"
+      options:
+        - "桌面美化与外观配置 / Desktop Setup & Theme"
+        - "自制插件或脚本 / Custom Plugin or Tool"
+        - "基于 1.0–3.x 源码的社区二次开发 / 1.0–3.x MITNC Community Mod"
+        - "教程、演示视频或评测 / Guide, Video or Review"
+    validations:
+      required: true
+
+  - type: textarea
+    id: showcase_body
+    attributes:
+      label: "展示内容与截图 / Showcase Details & Media"
+      description: "直接拖入截图、GIF 或贴上演示链接，并介绍一下使用的版本系列与配置技巧！"
+      placeholder: "版本：IslandXd ...\n亮点介绍：..."
+    validations:
+      required: true

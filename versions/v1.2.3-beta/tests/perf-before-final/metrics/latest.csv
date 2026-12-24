@@ -1,0 +1,12 @@
+phase,elapsed_s,cpu_s,working_mb,private_mb
+finished,29.005,4.51562,60.1797,42.8672
+part,count,mean_ms,p95_ms_bucket,p99_ms_bucket,max_ms
+Draw,1485,0.719044,1,2,11.504
+FrameGap,1480,16.9487,19,23,28.085
+LyricMeasure,1,1019.51,1001,1001,1019.51
+MediaWork,72,0.683347,1,34,33.83
+NoticeWork,45,0.815222,1,18,17.558
+AudioWork,452,1.25437,1,43,63.889
+UiWork,5,0.1868,1,1,0.915
+LayoutWork,109,0.0477982,1,1,0.464
+DiagnosticIO,287,4.82119,6,7,6.821

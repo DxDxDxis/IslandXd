@@ -1,0 +1,11 @@
+{
+  "id": "hello-plugin",
+  "name": "Hello WinIsland",
+  "version": "1.0.0",
+  "entry": "index.js",
+  "description": "示例插件：订阅设置变化并在灵动岛发布一条通知",
+  "author": "WinIsland contributors",
+  "capabilities": ["notify", "settings.read", "settings.subscribe"],
+  "engines": { "winisland": ">=2.0.0" },
+  "minimumHostApiVersion": 1
+}

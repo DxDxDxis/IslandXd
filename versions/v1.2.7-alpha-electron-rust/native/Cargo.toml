@@ -1,0 +1,8 @@
+[workspace]
+members = ["winisland-native", "plugins/time-display"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

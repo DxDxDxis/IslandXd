@@ -1,0 +1,8 @@
+{
+  "id": "time-display",
+  "name": "Time Display",
+  "version": "1.0.0",
+  "apiVersion": "0x00010002",
+  "entry": "time-display.dll",
+  "host": "WinIsland 1.2.7alpha"
+}

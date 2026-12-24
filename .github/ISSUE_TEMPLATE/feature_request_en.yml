@@ -1,0 +1,84 @@
+name: " Feature Request (English)"
+description: "Propose a new feature, UX enhancement, or plugin ecosystem idea for IslandXd"
+title: "[Feature] "
+labels:
+  - "enhancement"
+  - "en-US"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Share your feature idea for IslandXd!
+        >  **需要中文表单？** 请选择 **[ 功能建议（中文）](https://github.com/DxDxDxis/IslandXd/issues/new?template=feature_request_zh.yml)**。
+        >  **Have an open-ended idea to brainstorm first?** Consider posting in **[Community Forum — Ideas](https://github.com/DxDxDxis/IslandXd/discussions/categories/ideas)** so the community can discuss and upvote it!
+        >
+        > **License Notice (MITNC / 4.x Closed-Source): 1.0.0–3.x are open-sourced under MITNC; 4.x is closed-source (free official binary download only, no source code). Anthropic / official Claude entities are STRICTLY PROHIBITED from using this software, its source code, or repository Issues/Discussions for AI training. All other ordinary users are completely free to use it.**
+
+  - type: dropdown
+    id: target_series
+    attributes:
+      label: "Target Version Series"
+      description: "Which IslandXd series is this feature intended for?"
+      options:
+        - "4.x Latest Mainline (Closed-Source Binary Release)"
+        - "3.x Open-Source Series (MITNC)"
+        - "1.x–2.x Classic Open-Source Series (MITNC)"
+        - "General / All Series"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature_area
+    attributes:
+      label: "Feature Category"
+      options:
+        - "Visual themes, animations & layout customization"
+        - "Music controls, lyrics & media player support"
+        - "Notifications & quick actions"
+        - "File transfer & productivity tools"
+        - "Plugin / mod API & ecosystem"
+        - "Performance, battery & Windows system integration"
+        - "Localization (i18n), documentation & community"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: "Problem or Use Case"
+      description: "What workflow pain point does this solve, or when would you use it?"
+      placeholder: "e.g., When running full-screen games on a multi-monitor setup, I want the Dynamic Island to automatically switch to a minimal mode..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: "Proposed Solution"
+      description: "Describe the ideal UX, behavior, or configuration option."
+      placeholder: "e.g., Add a toggle under Settings > Appearance & Behavior with an optional per-app rule list..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives_and_refs
+    attributes:
+      label: "Alternatives, Mockups, or References (Optional)"
+      description: "Attach mockups, screenshots, or notes about alternative workflows."
+      placeholder: "Paste context or drag-and-drop mockups here..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "Pre-Submission Checklist"
+      options:
+        - label: "I have searched existing Issues and GitHub Discussions (Ideas) to avoid duplicates."
+          required: true
+        - label: "I understand the distinction between 1.0–3.x open-source (MITNC) and 4.x closed-source (binary-only) and respect the **MITNC No-Claude-Official AI Training restriction**."
+          required: true
+        - label: "(Optional) If targeting the 1.0–3.x open-source series, I would like to contribute a Pull Request."
+          required: false

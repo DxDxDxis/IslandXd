@@ -1,0 +1,907 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/DxDxDxis/IslandXd/main/catalog/catalog_schema.json",
+  "title": "IslandXd Master Version Catalog Schema",
+  "description": "Strict bilingual catalog schema for IslandXd (1.0-3.x open-source under MITNC vs. 4.x closed-source binary-only). Structurally enforces that 4.x entries NEVER contain source code paths or source archive URLs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "generated_at",
+    "versions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional relative or absolute URI pointing to this schema file."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the catalog schema (currently 2.0.0)."
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "production",
+        "staging",
+        "template_sample"
+      ],
+      "default": "production",
+      "description": "Marks whether the catalog contains finalized production release entries or Phase 1 template preview fixtures."
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO-8601 timestamp when the catalog was compiled (e.g., 2026-12-24T12:00:00+08:00)."
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "repo",
+        "repo_url",
+        "discussions_url",
+        "bug_report_zh_url",
+        "bug_report_en_url",
+        "license"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "IslandXd"
+        },
+        "legacy_name": {
+          "type": "string",
+          "default": "WinIsland"
+        },
+        "tagline_zh": {
+          "type": "string"
+        },
+        "tagline_en": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "repo_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "pages_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "releases_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "discussions_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "issues_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "bug_report_zh_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "bug_report_en_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "feature_request_zh_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "feature_request_en_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "contact_email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": "object",
+          "required": [
+            "open_source_license",
+            "closed_source_license",
+            "notice_zh_bold",
+            "notice_en_bold"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "open_source_license": {
+              "type": "string",
+              "const": "MITNC"
+            },
+            "closed_source_license": {
+              "type": "string",
+              "const": "PROPRIETARY-BINARY-MITNC-NO-CLAUDE"
+            },
+            "open_source_series": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "1.x",
+                  "2.x",
+                  "3.x"
+                ]
+              }
+            },
+            "closed_source_series": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "const": "4.x"
+              }
+            },
+            "notice_zh_bold": {
+              "type": "string",
+              "minLength": 10
+            },
+            "notice_en_bold": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "Optional pre-computed counts (auto-verified or recomputed by render_docs.py).",
+      "additionalProperties": false,
+      "properties": {
+        "total_entries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open_source_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "closed_source_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "series_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "4.x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "3.x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "2.x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "1.x": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "latest_4x_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latest_3x_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latest_12x_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "versions": {
+      "type": "array",
+      "description": "Complete list of IslandXd versions and build numbers across 1.0-3.x (open-source) and 4.x (closed-source binary-only).",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/openSourceVersion"
+          },
+          {
+            "$ref": "#/$defs/closedSource4xVersion"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$",
+      "description": "64-character hexadecimal SHA-256 checksum."
+    },
+    "commonAssetFields": {
+      "type": "object",
+      "required": [
+        "name",
+        "url"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256Hex"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "arch": {
+          "type": "string",
+          "default": "win-x64"
+        },
+        "part_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "total_parts": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "label_zh": {
+          "type": "string"
+        },
+        "label_en": {
+          "type": "string"
+        }
+      }
+    },
+    "openSourceAsset": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/commonAssetFields"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "url"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "binary",
+            "installer",
+            "portable",
+            "source_archive",
+            "checksum",
+            "split_part",
+            "sdk"
+          ]
+        }
+      }
+    },
+    "closedSource4xAsset": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/commonAssetFields"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "url"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "binary",
+            "installer",
+            "portable",
+            "checksum",
+            "split_part"
+          ],
+          "description": "4.x assets MUST NEVER include source_archive or sdk source packages."
+        },
+        "name": {
+          "type": "string",
+          "not": {
+            "pattern": "(?i)(\\.pdb$|source|src[-_.]|源码)"
+          }
+        }
+      }
+    },
+    "openSourceVersion": {
+      "title": "1.0 - 3.x Open-Source Version / Build Entry (MITNC)",
+      "type": "object",
+      "required": [
+        "id",
+        "series",
+        "version",
+        "build_number",
+        "channel",
+        "release_date",
+        "release_tag",
+        "open_source",
+        "binary_only",
+        "license",
+        "download_url",
+        "sha256",
+        "notes_zh",
+        "notes_en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "Unique stable identifier for this version/build (e.g., v3.2.0-b3204, v1.3.4)."
+        },
+        "series": {
+          "type": "string",
+          "enum": [
+            "1.x",
+            "2.x",
+            "3.x"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Product version string (e.g., 3.2.0, 3.0.1, 2.0.0, 1.3.4)."
+        },
+        "display_name_zh": {
+          "type": "string"
+        },
+        "display_name_en": {
+          "type": "string"
+        },
+        "build_number": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact build number or build identifier (essential for full 3.x build tracking)."
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "stable",
+            "rc",
+            "beta",
+            "alpha",
+            "build",
+            "hotfix",
+            "legacy"
+          ]
+        },
+        "release_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ][0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?$",
+          "description": "Release or PE build timestamp in ISO-8601 format."
+        },
+        "release_tag": {
+          "type": "string",
+          "minLength": 1,
+          "description": "GitHub Release tag name."
+        },
+        "release_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "open_source": {
+          "type": "boolean",
+          "const": true
+        },
+        "binary_only": {
+          "type": "boolean",
+          "const": false
+        },
+        "license": {
+          "type": "string",
+          "const": "MITNC"
+        },
+        "source_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Relative repository path for directly browsable source code (e.g., versions/3.x/3.2.0-b3204/src), or null if distributed solely as a Release source archive."
+        },
+        "source_tree_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://",
+          "description": "Optional explicit GitHub tree URL for browsing source code online."
+        },
+        "source_archive_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://",
+          "description": "Direct HTTPS URL to the packaged MITNC open-source archive (.zip/.7z) on GitHub Releases."
+        },
+        "source_archive_filename": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256Hex"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_status": {
+          "type": "string",
+          "enum": [
+            "repo_and_archive",
+            "repo_only",
+            "archive_only",
+            "historical_missing"
+          ],
+          "default": "archive_only",
+          "description": "Describes where the open-source tree for this 1.x-3.x build is hosted."
+        },
+        "download_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://",
+          "description": "Primary compiled binary download URL on GitHub Releases (null only if a historical build is source-only)."
+        },
+        "download_filename": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "download_size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256Hex"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SHA-256 checksum of the primary binary asset (null only if binary download_url is null)."
+        },
+        "sha256_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/openSourceAsset"
+          }
+        },
+        "platform": {
+          "type": "string",
+          "default": "Windows 10/11 x64"
+        },
+        "pe_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "is_latest_in_series": {
+          "type": "boolean",
+          "default": false
+        },
+        "build_tier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "official_cloud",
+            "bridge",
+            "milestone",
+            "pre_cloud",
+            "iterative",
+            "experimental",
+            "classic",
+            null
+          ],
+          "description": "Optional fine-grained build tier for grouping large 3.x/1.x-2.x build histories (e.g. official_cloud, bridge, milestone, pre_cloud, iterative, experimental, classic)."
+        },
+        "source_shared_with": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional release_tag or build ID indicating which canonical open-source archive this build shares (e.g. '3.0.0-20261205.1' for historical 3.0.0 builds)."
+        },
+        "sort_order": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Optional explicit descending rank (higher appears earlier)."
+        },
+        "notes_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "highlights_zh": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "highlights_en": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "known_issues_zh": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "known_issues_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "source_status": {
+            "not": {
+              "const": "historical_missing"
+            }
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "source_path"
+            ],
+            "properties": {
+              "source_path": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "source_archive_url"
+            ],
+            "properties": {
+              "source_archive_url": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "closedSource4xVersion": {
+      "title": "4.x Closed-Source Binary-Only Entry (NO Source Code)",
+      "description": "Strictly prohibits any source code paths, source archive URLs, source hashes, or debug symbol links.",
+      "type": "object",
+      "required": [
+        "id",
+        "series",
+        "version",
+        "build_number",
+        "channel",
+        "release_date",
+        "release_tag",
+        "open_source",
+        "binary_only",
+        "license",
+        "download_url",
+        "sha256",
+        "notes_zh",
+        "notes_en"
+      ],
+      "additionalProperties": false,
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "source_path"
+            ]
+          },
+          {
+            "required": [
+              "source_tree_url"
+            ]
+          },
+          {
+            "required": [
+              "source_archive_url"
+            ]
+          },
+          {
+            "required": [
+              "source_archive_filename"
+            ]
+          },
+          {
+            "required": [
+              "source_size_bytes"
+            ]
+          },
+          {
+            "required": [
+              "source_sha256"
+            ]
+          },
+          {
+            "required": [
+              "source_status"
+            ]
+          },
+          {
+            "required": [
+              "source_shared_with"
+            ]
+          }
+        ]
+      },
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "series": {
+          "type": "string",
+          "const": "4.x"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^4\\.",
+          "description": "4.x version string (must begin with '4.')."
+        },
+        "display_name_zh": {
+          "type": "string"
+        },
+        "display_name_en": {
+          "type": "string"
+        },
+        "build_number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "stable",
+            "rc",
+            "beta",
+            "alpha",
+            "build",
+            "hotfix"
+          ]
+        },
+        "release_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ][0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?$"
+        },
+        "release_tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "open_source": {
+          "type": "boolean",
+          "const": false
+        },
+        "binary_only": {
+          "type": "boolean",
+          "const": true
+        },
+        "license": {
+          "type": "string",
+          "const": "PROPRIETARY-BINARY-MITNC-NO-CLAUDE"
+        },
+        "download_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "download_filename": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "not": {
+            "pattern": "(?i)(\\.pdb$|source|src[-_.]|源码)"
+          }
+        },
+        "download_size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256Hex"
+        },
+        "sha256_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/closedSource4xAsset"
+          }
+        },
+        "platform": {
+          "type": "string",
+          "default": "Windows 10/11 x64"
+        },
+        "pe_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_tier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "official_cloud",
+            "milestone",
+            "prerelease",
+            "hotfix",
+            null
+          ]
+        },
+        "is_latest_in_series": {
+          "type": "boolean",
+          "default": false
+        },
+        "sort_order": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "notes_zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes_en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "highlights_zh": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "highlights_en": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "known_issues_zh": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "known_issues_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

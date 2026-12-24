@@ -1,0 +1,63 @@
+# ============================================================================
+# IslandXd Clean Repository .gitignore
+# Protects against leaking signing secrets, local caches, OS images, and 4.x IP
+# ============================================================================
+
+# Private signing keys, certificates, keystores, and caches (NEVER COMMIT)
+*private-signing*
+*signed-cache*
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.cer
+*.pvk
+*.der
+*.jks
+*.keystore
+*.kdbx
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.secret*
+
+# OS disk images & large release archives (publish binaries via GitHub Releases)
+*.iso
+*.img
+*.vhd
+*.vhdx
+*.wim
+*.esd
+
+# Debug symbols & native build outputs (NEVER COMMIT)
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+*.tlog
+*.lastbuildstate
+bin/
+obj/
+build/
+out/
+dist/
+x64/
+x86/
+ARM64/
+.vs/
+
+# Python / Node / OS / Editor junk
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp

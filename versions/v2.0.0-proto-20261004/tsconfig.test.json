@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "outDir": "out/test",
+    "noEmit": false
+  },
+  "include": ["src/main/config/__tests__/**/*.ts", "src/main/**/__tests__/**/*.ts", "src/shared/__tests__/**/*.ts", "src/shared/**/*.ts", "src/renderer/__tests__/**/*.ts", "src/renderer/components/ErrorBoundary.tsx", "src/main/config/store.ts", "src/main/timer/timerService.ts", "src/main/clipboard/clipboardService.ts"]
+}

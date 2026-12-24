@@ -1,0 +1,11 @@
+{
+  "name": "@winisland/plugin-sdk",
+  "version": "2.0.0",
+  "description": "WinIsland 插件 SDK：清单类型、能力模型与宿主 API 契约",
+  "license": "BSD-3-Clause",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
