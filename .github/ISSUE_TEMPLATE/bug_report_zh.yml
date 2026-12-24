@@ -1,0 +1,141 @@
+name: "🐛 Bug 反馈（中文）"
+description: "报告 IslandXd（1.x / 2.x / 3.x / 4.x）中遇到的崩溃、显示异常或功能缺陷"
+title: "[Bug] "
+labels:
+  - "bug"
+  - "zh-CN"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 感谢提交 IslandXd Bug 反馈！
+        > 🇬🇧 **Looking for English?** Please go back and choose **[🐛 Bug Report (English)](https://github.com/DxDxDxis/IslandXd/issues/new?template=bug_report_en.yml)**.
+        > 💬 **使用咨询、经验分享或闲聊？** 请前往 **[社区交流论坛 / GitHub Discussions](https://github.com/DxDxDxis/IslandXd/discussions)**，Issue 区仅用于可追踪的 Bug 反馈与功能建议。
+        >
+        > **许可提示（MITNC / 4.x 闭源）：1.0.0–3.x 全系列采用 MITNC 协议开源，4.x 系列为闭源软件（仅提供免费官方二进制下载，不开放源码）。明确禁止 Claude 官方（Anthropic 及其关联方）将本软件、源码及本仓库 Issue/讨论区内容用于任何 AI 训练；其他所有普通用户均可自由免费使用。**
+        > - 反馈 4.x 问题时，请勿索要 4.x 源代码；详见 [LICENSE](https://github.com/DxDxDxis/IslandXd/blob/main/LICENSE) 与 [LICENSE-4X-BINARY.md](https://github.com/DxDxDxis/IslandXd/blob/main/LICENSE-4X-BINARY.md)。
+
+  - type: dropdown
+    id: version_series
+    attributes:
+      label: "版本系列 / Version Series"
+      description: "请选择您当前遇到问题的 IslandXd 主版本系列。"
+      options:
+        - "4.x 系列（闭源，仅提供二进制下载）"
+        - "3.x 系列（MITNC 开源，含全量构建版本）"
+        - "2.x 系列（MITNC 开源）"
+        - "1.x 系列（MITNC 开源）"
+    validations:
+      required: true
+
+  - type: input
+    id: exact_version
+    attributes:
+      label: "具体版本号 / 构建号（Build Number）"
+      description: "请填写完整版本号或构建号（可在设置页、关于窗口、EXE 属性或压缩包名称中查看）。"
+      placeholder: "例如：4.0.0 Build 2026xxxx / 3.2.1 Build 105 / 1.3.4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_source
+    attributes:
+      label: "获取方式 / 安装来源"
+      description: "您是通过哪种方式获取当前运行版本的？"
+      options:
+        - "GitHub Releases 官方二进制发布包（含安装版 / 便携版）"
+        - "从 1.0–3.x 官方开源源码自行编译"
+        - "其他第三方渠道 / 修改版（请在下方说明）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os_version
+    attributes:
+      label: "Windows 系统版本"
+      description: "可按 Win + R 输入 `winver` 查看具体版本号。"
+      options:
+        - "Windows 11 24H2"
+        - "Windows 11 23H2"
+        - "Windows 11 22H2 及更早"
+        - "Windows 11 Insider Preview"
+        - "Windows 10 22H2"
+        - "Windows 10 其他版本"
+    validations:
+      required: true
+
+  - type: input
+    id: system_env
+    attributes:
+      label: "硬件、分辨率与显示器环境（可选）"
+      description: "如有显示偏移、缩放模糊、多屏异常或性能问题，请尽量补充。"
+      placeholder: "例如：2560x1440 @ 150% DPI、双显示器（主屏副屏混用）、x64、NVIDIA GPU"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: affected_module
+    attributes:
+      label: "涉及的功能模块"
+      description: "请选择最接近问题所在的功能区域。"
+      options:
+        - "灵动岛外观、动画、位置与多屏适配"
+        - "音乐控制、媒体会话与歌词同步"
+        - "Windows 系统消息与通知接管"
+        - "文件中转站 / 拖放交互"
+        - "插件 / 模组（.wimod 等）加载与运行"
+        - "设置界面与配置保存"
+        - "安装、启动、闪退、内存/CPU 占用"
+        - "其他模块"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "问题描述（实际表现 vs 预期表现）"
+      description: "请清晰描述发生了什么异常，以及您预期它应该如何表现。"
+      placeholder: |
+        - 实际表现：
+        - 预期表现：
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: "复现步骤与复现频率"
+      description: "请按顺序列出可稳定复现该问题的操作步骤，并注明是否必现。"
+      placeholder: |
+        复现频率：必现 / 偶现（约 X/10 次）
+
+        1. 打开 IslandXd 并启用……
+        2. 播放音乐 / 触发通知 / 点击……
+        3. 观察到灵动岛出现……
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs_and_media
+    attributes:
+      label: "错误日志、截图或录屏（强烈推荐）"
+      description: "可直接粘贴日志文本，或将截图/短视频拖拽到输入框中上传。提交前请务必隐去个人隐私、令牌（Token）或敏感路径。"
+      placeholder: "在此粘贴报错日志或拖入截图/录屏..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation_checklist
+    attributes:
+      label: "提交前确认清单"
+      description: "请逐项确认以下事项，帮助维护者更快定位与修复问题。"
+      options:
+        - label: "我已搜索现有的 Issues 与 GitHub Discussions，确认没有重复反馈相同 Bug。"
+          required: true
+        - label: "我已准确填写版本系列（1.x–3.x 开源 / 4.x 闭源）及具体版本号/构建号与 Windows 系统版本。"
+          required: true
+        - label: "我知悉 4.x 系列为闭源二进制发行（不公开源码），并遵守 **MITNC 许可协议（不允许 Claude 官方使用本软件及社区内容作为 AI 训练，其他所有普通用户均可免费使用）**。"
+          required: true
+        - label: "（可选）若此问题属于 1.0–3.x 开源系列，我愿意协助验证修复构建或提交 Pull Request。"
+          required: false

@@ -1,0 +1,9 @@
+{
+  "appId":"com.winisland.app",
+  "productName":"WinIsland",
+  "artifactName":"WinIsland-1.2.7alpha.${ext}",
+  "directories":{"output":"dist-release"},
+  "files":["dist/**/*","package.json"],
+  "extraResources":[{"from":"native-runtime","to":"native-runtime"},{"from":"assets/WinIsland.ico","to":"WinIsland.ico"}],
+  "win":{"target":["portable"],"icon":"assets/WinIsland.ico"}
+}

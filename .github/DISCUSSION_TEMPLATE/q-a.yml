@@ -1,0 +1,42 @@
+title: "[问答 / Q&A] "
+labels:
+  - "question"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### ❓ IslandXd 使用问答与求助 / Q&A & Usage Help
+        - 遇到安装、多屏缩放、歌词/音乐控制、系统通知或插件使用问题？欢迎在此提问！回答有效后请记得点击「Mark as answer」方便后来者查阅。
+        - Need help with setup, multi-monitor scaling, lyrics, notifications, or plugins? Ask here! Please mark the helpful reply as the answer once resolved.
+        - 如果确认是程序缺陷或崩溃，请改用 **[🐛 中文 Bug 反馈](https://github.com/DxDxDxis/IslandXd/issues/new?template=bug_report_zh.yml)** / **[🐛 English Bug Report](https://github.com/DxDxDxis/IslandXd/issues/new?template=bug_report_en.yml)**。
+        - **版本政策 / Policy**：1.0–3.x 为 **MITNC** 开源，4.x 为**闭源（仅二进制下载）**；**明确禁止 Claude 官方用于 AI 训练，其他所有普通用户均可免费使用**。
+
+  - type: dropdown
+    id: version_series
+    attributes:
+      label: "IslandXd 版本系列 / Version Series"
+      options:
+        - "4.x 系列（闭源二进制版 / Closed-Source Binary）"
+        - "3.x 系列（MITNC 开源 / Open-Source）"
+        - "2.x 系列（MITNC 开源 / Open-Source）"
+        - "1.x 系列（MITNC 开源 / Open-Source）"
+        - "尚未安装 / Not installed yet"
+    validations:
+      required: true
+
+  - type: input
+    id: os_and_build
+    attributes:
+      label: "具体版本号与 Windows 系统版本 / Exact Build & Windows Version"
+      placeholder: "例如 / e.g.: IslandXd 4.0.0 Build xxx on Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: question_details
+    attributes:
+      label: "问题描述与已尝试的操作 / Question Details & What You Tried"
+      description: "详细说明您遇到的问题、报错提示以及已经尝试过的排查步骤（可直接拖入截图）。"
+      placeholder: "请描述您的疑问 / Describe your question here..."
+    validations:
+      required: true

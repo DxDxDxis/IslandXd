@@ -1,0 +1,26 @@
+{
+  "name": "winisland",
+  "version": "1.2.7-alpha",
+  "description": "WinIsland 1.2.7alpha",
+  "author": "WinIsland Community",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc && node scripts/copy-static.js",
+    "start": "npm run build && electron .",
+    "check": "npm run build && node scripts/check-assets.js",
+    "dist": "npm run build && electron-builder --win portable",
+    "pack:wimod": "node scripts/pack-wimod.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "@types/adm-zip": "^0.5.8",
+    "@types/node": "^22.10.0",
+    "electron": "^32.2.0",
+    "electron-builder": "^26.15.3",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "appId": "com.winisland.desktop",
+  "productName": "WinIsland",
+  "copyright": "Copyright © 2026 WinIsland contributors",
+  "directories": {
+    "output": "dist",
+    "buildResources": "resources"
+  },
+  "files": ["out/**", "package.json"],
+  "win": {
+    "target": ["nsis", "portable"],
+    "artifactName": "WinIsland-${version}-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "perMachine": false
+  },
+  "publish": {
+    "provider": "github",
+    "releaseType": "release"
+  }
+}

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 社区交流论坛 / Community Discussion Forum"
+    url: https://github.com/DxDxDxis/IslandXd/discussions
+    about: "中文与英文社区自由交流、使用体验分享、桌面秀、投票与公告 | Bilingual community forum for general chat, showcases, polls, and announcements."
+  - name: "❓ 使用求助与问答 / Q&A Help Center"
+    url: https://github.com/DxDxDxis/IslandXd/discussions/categories/q-a
+    about: "安装配置、多屏显示、歌词/通知或插件使用疑问请在此提问 | Ask installation, configuration, lyrics, notification, or plugin questions here."
+  - name: "📦 全版本下载中心 / Releases & Downloads (1.0–4.x)"
+    url: https://github.com/DxDxDxis/IslandXd/releases
+    about: "下载 4.x 最新闭源二进制发行版及 1.0–3.x 开源全历史版本 | Download 4.x closed-source binaries and 1.0–3.x open-source releases."
+  - name: "📜 MITNC 许可与 4.x 闭源说明 / MITNC License & 4.x Policy"
+    url: https://github.com/DxDxDxis/IslandXd/blob/main/LICENSE
+    about: "1.0–3.x 按 MITNC 开源，4.x 仅闭源二进制下载；明确禁止 Claude 官方用于 AI 训练，其他所有普通用户均可免费使用 | 1.0–3.x open-source (MITNC), 4.x binary-only; strictly NO Claude/Anthropic AI training, free for all ordinary users."

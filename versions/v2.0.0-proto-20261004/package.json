@@ -1,0 +1,42 @@
+{
+  "name": "winisland",
+  "version": "2.0.0",
+  "description": "A dynamic island for Windows: music, notifications and plugins in one floating surface.",
+  "main": "./out/main/index.js",
+  "author": "DxDxDxis",
+  "license": "BSD-3-Clause",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "test": "tsc -p tsconfig.test.json && node scripts/run-tests.cjs",
+    "verify": "tsc scripts/verify-repo.ts --outDir out/scripts --module CommonJS --target ES2022 --moduleResolution node --types node --skipLibCheck && node out/scripts/verify-repo.js",
+    "lint:verify": "npm run verify",
+    "package": "electron-vite build && electron-builder",
+    "test:runner": "node node_modules/typescript/bin/tsc -p tsconfig.test.json && node scripts/run-tests.cjs",
+    "postinstall": "node scripts/postinstall.cjs",
+    "start": "electron-vite build && electron .",
+    "start:dev": "electron-vite dev"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.0",
+    "electron-vite": "^2.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

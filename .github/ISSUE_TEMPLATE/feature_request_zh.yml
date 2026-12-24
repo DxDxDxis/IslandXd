@@ -1,0 +1,84 @@
+name: "✨ 功能建议（中文）"
+description: "为 IslandXd 提交新功能构想、交互优化或插件生态改进建议"
+title: "[Feature] "
+labels:
+  - "enhancement"
+  - "zh-CN"
+  - "triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 欢迎为 IslandXd 提出功能建议！
+        > 🇬🇧 **Looking for English?** Please choose **[✨ Feature Request (English)](https://github.com/DxDxDxis/IslandXd/issues/new?template=feature_request_en.yml)**.
+        > 💡 **如果是开放式头脑风暴或尚未成型的想法**，也欢迎先发布到 **[社区交流论坛 - 创意与想法 (Ideas)](https://github.com/DxDxDxis/IslandXd/discussions/categories/ideas)** 与大家讨论投票！
+        >
+        > **许可提示（MITNC / 4.x 闭源）：1.0.0–3.x 全系列采用 MITNC 协议开源，4.x 系列为闭源软件（仅提供免费官方二进制下载，不开放源码）。明确禁止 Claude 官方（Anthropic 及其关联方）将本软件、源码及本仓库 Issue/讨论区内容用于任何 AI 训练；其他所有普通用户均可自由免费使用。**
+
+  - type: dropdown
+    id: target_series
+    attributes:
+      label: "期望适用的版本系列"
+      description: "您希望该功能在哪个版本系列中落地？"
+      options:
+        - "4.x 最新主线（闭源二进制发行版）"
+        - "3.x 开源系列（MITNC）"
+        - "1.x–2.x 经典开源系列（MITNC）"
+        - "通用 / 适用于所有版本"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature_area
+    attributes:
+      label: "功能所属领域"
+      options:
+        - "外观主题、动画效果与自定义布局"
+        - "音乐控制、歌词与播放器兼容"
+        - "通知聚合与快捷交互"
+        - "文件中转与效率工具"
+        - "插件 / 模组 API 与生态"
+        - "性能、省电与系统集成"
+        - "多语言 / 文档 / 社区体验"
+        - "其他"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: "使用场景与痛点"
+      description: "这个建议旨在解决什么日常使用痛点？或者在什么场景下您特别需要它？"
+      placeholder: "例如：当我在多显示器全屏玩游戏时，希望灵动岛可以自动切换为极简模式..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: "期望的功能方案"
+      description: "请描述您设想的交互方式、配置项或视觉效果。"
+      placeholder: "例如：在设置页的「外观与行为」中增加一个选项开关，并支持按进程白名单自动静音或收起..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives_and_refs
+    attributes:
+      label: "替代方案、参考设计或截图（可选）"
+      description: "如有其他软件的参考交互、草图或说明，可直接拖入图片或补充文字。"
+      placeholder: "在此补充参考案例、草图或额外信息..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "提交前确认"
+      options:
+        - label: "我已搜索现有的 Issues 与 GitHub Discussions（Ideas），确认没有重复提交。"
+          required: true
+        - label: "我了解 1.0–3.x 开源（MITNC）与 4.x 闭源（仅二进制下载）的区别，并遵守 **MITNC 禁止 Claude 官方用于 AI 训练条款**。"
+          required: true
+        - label: "（可选）如果该功能面向 1.0–3.x 开源系列，我愿意参与开发并提交 Pull Request。"
+          required: false

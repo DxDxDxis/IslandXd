@@ -1,0 +1,25 @@
+node_modules/
+out/
+dist/
+build/
+release/
+*.tsbuildinfo
+
+# Runtime artifacts must never enter version control.
+**/generated/
+**/*.exe
+**/*.dll
+**/*.node
+**/*.pdb
+**/*.zip
+**/*.7z
+**/*.asar
+
+# Local runtime data and secrets.
+.winisland/
+settings.json
+settings-connection.json
+notifications.db
+*.log
+.env
+.env.*

@@ -1,0 +1,32 @@
+title: "[想法 / Idea] "
+labels:
+  - "enhancement"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 💡 创意与新功能讨论 / Ideas & Feature Brainstorming
+        - 欢迎在社区分享您的灵动岛脑洞、新插件想法或体验改进建议，大家可以通过点赞（Upvote）支持喜欢的提案！
+        - Share your ideas for new IslandXd features, animations, widgets, or plugins and let the community upvote!
+        - 成熟、可执行的具体需求也可直接提交到 **[✨ 功能建议（中文）](https://github.com/DxDxDxis/IslandXd/issues/new?template=feature_request_zh.yml)** 或 **[✨ Feature Request (English)](https://github.com/DxDxDxis/IslandXd/issues/new?template=feature_request_en.yml)**。
+
+  - type: dropdown
+    id: target_series
+    attributes:
+      label: "建议适用系列 / Target Series"
+      options:
+        - "4.x 最新主线（闭源发行版 / Closed-Source）"
+        - "3.x 开源系列（MITNC Open-Source）"
+        - "插件 / 模组生态（Plugins / Mods）"
+        - "通用 / All Series"
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea_summary
+    attributes:
+      label: "想法说明与使用场景 / Idea Description & Use Case"
+      description: "讲讲您想实现的功能、为什么它很实用，以及理想的交互方式。"
+      placeholder: "描述您的想法 / Describe your idea here..."
+    validations:
+      required: true
