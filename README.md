@@ -53,7 +53,7 @@ IslandXd（早期历史版本曾名 **WinIsland**）横跨 1.x–4.x 全代际�
 | 推荐轨道 | 最新版本 / 构建号 | 立即下载 | 源码状态 |
 | :--- | :--- | :--- | :--- |
 |  **最新 4.x 旗舰（闭源）** | **4.0.0** (`4.0.0-20261219.1`) | [**下载成品 (10.13 MB)**](https://github.com/DxDxDxis/IslandXd/releases/download/v4.0.0-20261219.1/IslandXd-4.0.0-20261219.1.exe) · [发行页](https://github.com/DxDxDxis/IslandXd/releases/tag/v4.0.0-20261219.1) |  闭源免费下载（无源码） |
-| ⭐ **最新 3.x 里程碑（MITNC 开源）** | **3.0.0** (`3.0.0-20261214.1`) | [**下载成品 (51.08 MB)**](https://github.com/DxDxDxis/IslandXd/releases/download/v3.0.0-20261214.1/IslandXd-3.0.0-20261214.1.exe) · [发行页](https://github.com/DxDxDxis/IslandXd/releases/tag/v3.0.0-20261214.1) | [源码 ZIP (6.56 MB)](https://github.com/DxDxDxis/IslandXd/releases/download/v3.0.0-20261214.1/IslandXd-3.0.0-20261214.1-src.zip) |
+| **最新 3.x 里程碑（MITNC 开源）** | **3.0.0** (`3.0.0-20261214.1`) | [**下载成品 (51.08 MB)**](https://github.com/DxDxDxis/IslandXd/releases/download/v3.0.0-20261214.1/IslandXd-3.0.0-20261214.1.exe) · [发行页](https://github.com/DxDxDxis/IslandXd/releases/tag/v3.0.0-20261214.1) | [源码 ZIP (6.56 MB)](https://github.com/DxDxDxis/IslandXd/releases/download/v3.0.0-20261214.1/IslandXd-3.0.0-20261214.1-src.zip) |
 |  **最新 1.x–2.x 经典版（MITNC 开源）** | **2.5.0-beta** (`2.5.0-beta`) | [**下载成品 (26.98 MB)**](https://github.com/DxDxDxis/IslandXd/releases/download/v2.5.0-beta/IslandXd-2.5.0-beta.exe) · [发行页](https://github.com/DxDxDxis/IslandXd/releases/tag/v2.5.0-beta) | [源码 ZIP (12.96 MB)](https://github.com/DxDxDxis/IslandXd/releases/download/v2.5.0-beta/IslandXd-2.5.0-beta-src.zip) |
 
 >  [**打开在线交互式版本导航（全量秒搜）**](https://dxdxdxis.github.io/IslandXd/) ·  [**查看完整简体中文目录**](docs/VERSIONS_ZH.md)
